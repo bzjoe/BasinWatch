@@ -23,7 +23,9 @@ npm run build:portal
 
 ## Deploy to GitHub Pages
 
-The same repository works locally (`launch_basinwatch.bat`) and on GitHub Pages with relative `./assets/...` paths. The root `index.html` stays as the Vite source entry point; in your GitHub repository go to **Settings → Pages → Source** and choose **GitHub Actions**. Every push to `main` runs `.github/workflows/deploy.yml`, builds the clean `portal/` bundle, and publishes it automatically.
+The root **`index.html`**, **`assets/`**, and **`.nojekyll`** are the compiled runnable site (matching `portal/`). Push the repo to GitHub and keep **Settings → Pages → Deploy from a branch (`main` / `/ (root)`)** — no GitHub Actions required.
+
+During development, Vite uses `app.vite.html` as the source template; `npm run build:portal` regenerates both root `index.html` + `assets/` and `portal/`.
 
 ## Phase & Version Naming Scheme
 

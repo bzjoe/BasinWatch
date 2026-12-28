@@ -7,9 +7,48 @@ import {defineConfig} from 'vite';
 export default defineConfig(() => {
   return {
     base: './',
+    build: {
+      rollupOptions: {
+        input: path.resolve(__dirname, 'app.vite.html'),
+      },
+    },
     plugins: [
       react(),
       tailwindcss(),
+      // During dev (`npm run dev`), serve the Vite source entry (app.vite.html)
+      // so root index.html can stay the compiled runnable static file for GitHub Pages.
+      {
+        name: 'serve-vite-dev-entry',
+        configureServer(server) {
+          server.middlewares.use((req, _res, next) => {
+            if (req.url) {
+              const qIdx = req.url.indexOf('?');
+              const pathname = qIdx >= 0 ? req.url.slice(0, qIdx) : req.url;
+              const search = qIdx >= 0 ? req.url.slice(qIdx) : '';
+              if (pathname === '/' || pathname === '/index.html') {
+                req.url = `/app.vite.html${search}`;
+              }
+            }
+            next();
+          });
+        },
+      },
+      // Rename dist/app.vite.html -> dist/index.html after production builds.
+      {
+        name: 'rename-dist-entry-html',
+        apply: 'build',
+        closeBundle(error?: Error): void {
+          if (error) {
+            return;
+          }
+          const distDir = path.resolve(__dirname, 'dist');
+          const builtEntry = path.join(distDir, 'app.vite.html');
+          const distIndex = path.join(distDir, 'index.html');
+          if (fs.existsSync(builtEntry)) {
+            fs.renameSync(builtEntry, distIndex);
+          }
+        },
+      },
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds. Do not remove.
