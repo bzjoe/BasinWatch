@@ -1,0 +1,6 @@
+{
+  "name": "BasinWatch",
+  "description": "Real-time GPS watershed flood warning and hydrologic telemetry app combining USGS stream gauges, HUC-12 boundaries, NOAA precipitation forecasts, and auditable insurance-ready alert logs.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

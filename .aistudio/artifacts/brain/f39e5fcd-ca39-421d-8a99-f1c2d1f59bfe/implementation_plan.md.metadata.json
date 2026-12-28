@@ -1,0 +1,6 @@
+{
+  "summary": "Revised phased implementation plan for BasinWatch Desktop (OpenLayers + USGS Topo unrestricted zoom + alert-capable architecture) adding a standardized phase-and-version naming scheme for all exported downloads, datasets, dossiers, and build snapshots.",
+  "updatedAt": "2026-12-20T22:00:26.781651734Z",
+  "requestFeedback": true,
+  "userFacing": true
+}

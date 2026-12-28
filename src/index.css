@@ -1,0 +1,90 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-navy-deep: #0b1f33;
+  --color-navy-surface: #10273d;
+  --color-navy-elevated: #183652;
+  --color-navy-outline: #284d6e;
+  --color-hydro-cyan: #0077b6;
+  --color-hydro-cyan-bright: #00a8e8;
+  --color-hydro-ice: #e0f2fe;
+
+  --color-risk-normal: #1b8a5a;
+  --color-risk-action: #d97706;
+  --color-risk-minor: #ea580c;
+  --color-risk-moderate: #dc2626;
+  --color-risk-major: #9333ea;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    font-family: var(--font-sans);
+  }
+}
+
+/* Precision hairline overrides for OpenLayers built-in controls */
+.ol-control {
+  background-color: transparent !important;
+  padding: 0 !important;
+}
+
+.ol-scale-line {
+  background: rgba(255, 255, 255, 0.9) !important;
+  border: 1px solid #d0dce5 !important;
+  border-radius: 2px !important;
+  padding: 3px 6px !important;
+  bottom: 12px !important;
+  left: 12px !important;
+}
+
+.dark .ol-scale-line {
+  background: rgba(11, 31, 51, 0.9) !important;
+  border-color: #284d6e !important;
+}
+
+.ol-scale-line-inner {
+  border-color: #0f172a !important;
+  color: #0f172a !important;
+  font-family: var(--font-mono) !important;
+  font-size: 10px !important;
+  font-weight: 500 !important;
+  line-height: 1.2 !important;
+  padding: 0 2px !important;
+}
+
+.dark .ol-scale-line-inner {
+  border-color: #e6f1f8 !important;
+  color: #e6f1f8 !important;
+}
+
+.ol-attribution {
+  bottom: 8px !important;
+  right: 8px !important;
+  font-family: var(--font-mono) !important;
+  font-size: 10px !important;
+  background: rgba(255, 255, 255, 0.85) !important;
+  border: 1px solid #d0dce5 !important;
+  border-radius: 2px !important;
+  padding: 1px 6px !important;
+}
+
+.dark .ol-attribution {
+  background: rgba(11, 31, 51, 0.85) !important;
+  border-color: #284d6e !important;
+  color: #a6c0d6 !important;
+}
+
+.ol-attribution ul {
+  color: inherit !important;
+}
+
+.ol-attribution button {
+  color: inherit !important;
+}

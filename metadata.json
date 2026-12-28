@@ -1,0 +1,6 @@
+{
+  "name": "BasinWatch Desktop",
+  "description": "Map-first GIS watershed hydrology and flood-warning portal built with OpenLayers, USGS Topo, public federal telemetry catalogs, and deterministic NRCS TR-55 modeling.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
