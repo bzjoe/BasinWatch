@@ -21,6 +21,10 @@ npm run lint
 npm run build:portal
 ```
 
+## Deploy to GitHub Pages
+
+The same repository works locally (`launch_basinwatch.bat`) and on GitHub Pages with relative `./assets/...` paths. The root `index.html` stays as the Vite source entry point; in your GitHub repository go to **Settings → Pages → Source** and choose **GitHub Actions**. Every push to `main` runs `.github/workflows/deploy.yml`, builds the clean `portal/` bundle, and publishes it automatically.
+
 ## Phase & Version Naming Scheme
 
 - **Phase Tag**: `p3-v0.3.0` (`basinwatch_p3_v0.3.0_source.zip`)

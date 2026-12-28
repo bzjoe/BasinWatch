@@ -140,7 +140,7 @@ export const MethodologyView: React.FC<MethodologyViewProps> = ({
       <div className="mx-auto max-w-6xl space-y-6">
         <div className="relative overflow-hidden rounded-sm border border-[#284D6E] bg-[#0B1F33] text-white">
           <img
-            src="/assets/aistudio/img_watershed_hero_0693856e.jpg"
+            src="./assets/aistudio/img_watershed_hero_0693856e.jpg"
             alt="BasinWatch topographic watershed network"
             className="absolute inset-0 h-full w-full object-cover opacity-35"
           />

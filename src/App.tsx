@@ -840,7 +840,7 @@ export default function App() {
       <header className="flex h-11 shrink-0 items-center justify-between gap-3 border-b border-[#284D6E] bg-[#0B1F33] px-3 text-[#E6F1F8]">
         <div className="flex shrink-0 items-center gap-2.5">
           <img
-            src="/assets/aistudio/ic_basinwatch_fg_837587f2.png"
+            src="./assets/aistudio/ic_basinwatch_fg_837587f2.png"
             alt="BasinWatch emblem"
             className="h-7 w-7 rounded-sm object-contain"
           />

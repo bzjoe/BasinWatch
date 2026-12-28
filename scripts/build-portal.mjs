@@ -46,4 +46,6 @@ for (const name of referencedAistudio) {
   }
 }
 
+fs.writeFileSync(path.join(portalDir, '.nojekyll'), '');
+
 console.log(`Built standalone portal/ (${referencedAistudio.size} referenced media assets copied).`);
